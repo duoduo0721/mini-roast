@@ -17,6 +17,8 @@ def main() -> None:
     entry_path = os.path.join(output_dir, "entry.txt")
     with open(entry_path, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
+    # Keep the output file at the usual 0644 permission.
+    os.chmod(entry_path, 0o644)
     print(ENTRY)
 
 
